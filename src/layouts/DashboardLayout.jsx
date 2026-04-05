@@ -1,16 +1,25 @@
-import { Outlet, Link, useLocation } from 'react-router-dom';
-import { Home, Briefcase, Users, Layout, ShieldAlert, LogOut } from 'lucide-react';
+import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { 
+  Home, Users, Briefcase, Layout, ShieldAlert, LogOut, Menu, X, 
+  BarChart, Kanban, Activity 
+} from 'lucide-react';
 import logoImg from '../assets/images/logo.png';
 
 export default function DashboardLayout() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   
   const navItems = [
     { name: 'Overview', path: '/dashboard', icon: Home },
+    { name: 'Financials', path: '/dashboard/financials', icon: BarChart },
+    { name: 'Projects', path: '/dashboard/projects', icon: Kanban },
     { name: 'Case Studies', path: '/dashboard/case-studies', icon: Briefcase },
     { name: 'Team Management', path: '/dashboard/team', icon: Users },
     { name: 'Leads & CRM', path: '/dashboard/leads', icon: Users },
     { name: 'Services', path: '/dashboard/services', icon: Layout },
+    { name: 'System Health', path: '/dashboard/health', icon: Activity },
     { name: 'Security Center', path: '/dashboard/security', icon: ShieldAlert },
   ];
 
